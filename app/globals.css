@@ -1,0 +1,576 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brutalist Portfolio Tokens */
+  --background: #0E0E0E;
+  --foreground: #F0EEE6;
+  --accent: #AAFF4D;
+  --card: #161616;
+  --border: #2A2A2A;
+  --muted: #666666;
+  --radius: 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-heading: var(--font-instrument-sans), system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+}
+
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+html {
+  scroll-behavior: auto !important;
+}
+
+/* Hero */
+.hero-section {
+  overflow: hidden;
+  max-width: 100vw;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.hero-hello {
+  font-size: 52px;
+  line-height: 1.1;
+}
+
+.hero-name-line {
+  font-size: 88px;
+}
+
+.hero-engineer-line {
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.hero-description {
+  font-size: 19px;
+}
+
+@keyframes float-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-80px);
+  }
+}
+
+.hero-floater-01 {
+  top: 10%;
+  right: 15%;
+  font-size: 180px;
+  animation: float-up 20s linear infinite;
+}
+
+.hero-floater-02 {
+  top: 40%;
+  right: 8%;
+  font-size: 140px;
+  animation: float-up 25s linear infinite;
+  animation-delay: -8s;
+}
+
+.hero-floater-03 {
+  bottom: 20%;
+  right: 25%;
+  font-size: 120px;
+  animation: float-up 18s linear infinite;
+  animation-delay: -5s;
+}
+
+.hero-photo-wrap {
+  width: 360px;
+}
+
+.hero-photo-offset {
+  width: 360px;
+  height: 440px;
+  top: 20px;
+  left: 20px;
+}
+
+.hero-bottom-strip {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  bottom: 32px;
+  left: 64px;
+  right: 64px;
+  width: calc(100% - 128px);
+}
+
+.hero-bottom-strip-label,
+.hero-bottom-strip-role {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #6e6e73;
+}
+
+/* CTA buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #aaff4d;
+  padding: 14px 28px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0e0e0e;
+  text-decoration: none;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.btn-primary:hover {
+  background: #88cc22;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  color: #6e6e73;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.btn-secondary:hover {
+  color: #f0eee6;
+}
+
+.btn-secondary:hover .btn-secondary-arrow {
+  transform: translateX(4px);
+}
+
+/* About Spline */
+.about-spline-scene canvas,
+.about-spline-scene iframe {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  main section,
+  footer {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  .hero-section {
+    min-height: 100svh;
+    padding: 0 24px;
+  }
+
+  .hero-inner {
+    padding-top: 80px;
+    padding-bottom: 100px;
+  }
+
+  .hero-hello {
+    font-size: 28px;
+  }
+
+  .hero-name-line {
+    font-size: 52px;
+  }
+
+  .hero-engineer-line {
+    font-size: 24px;
+  }
+
+  .hero-photo-column {
+    display: none !important;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    max-width: 100%;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .hero-cta .btn-primary {
+    width: 100%;
+  }
+
+  .hero-cta .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-bottom-strip {
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    width: calc(100% - 48px);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+
+  .hero-bottom-strip-role {
+    font-size: 9px;
+  }
+
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-stats > div {
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  .about-stats > div:nth-child(odd) {
+    border-right: 1px solid #1e1e1e;
+  }
+
+  .about-stats > div:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
+  .services-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    cursor: none;
+  }
+  
+  ::selection {
+    background: var(--accent);
+    color: var(--background);
+  }
+}
+
+/* Grid Overlay */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    linear-gradient(rgba(170,255,77,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(170,255,77,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 8px;
+  height: 8px;
+  background: var(--foreground);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease-out, background 0.2s ease;
+  transform: translate(-50%, -50%);
+}
+
+.cursor.hovering {
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* Orbital Ring Animation */
+@keyframes spin-slow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Blinking Dot Animation */
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.blink {
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Scroll Indicator Animation */
+@keyframes scrollLine {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  50.01% {
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+.scroll-line {
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+/* Fade Up Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.fade-up-delay-1 { animation-delay: 0.08s; }
+.fade-up-delay-2 { animation-delay: 0.16s; }
+.fade-up-delay-3 { animation-delay: 0.24s; }
+.fade-up-delay-4 { animation-delay: 0.32s; }
+.fade-up-delay-5 { animation-delay: 0.40s; }
+.fade-up-delay-6 { animation-delay: 0.48s; }
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nav Link Underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Skill Pill Underline */
+.skill-pill::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.2s ease, left 0.2s ease;
+}
+
+.skill-pill:hover::after {
+  width: calc(100% - 20px);
+  left: 10px;
+}
+
+/* Project Card Hover */
+.project-card {
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* Capability Row */
+.capability-row {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.capability-row:hover {
+  background: rgba(170, 255, 77, 0.03);
+}
+
+/* Contact email */
+.contact-stack {
+  gap: 16px;
+}
+
+.email-link {
+  position: relative;
+  display: block;
+  margin-top: 0;
+  margin-bottom: 32px;
+  padding-bottom: 4px;
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-size: clamp(18px, 2.5vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #aaff4d;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.email-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background: #aaff4d;
+  transition: width 400ms ease;
+}
+
+.email-link:hover::after {
+  width: 100%;
+}
+
+/* Cycling Word Flip Animation */
+@keyframes word-slide-out {
+  from {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes word-slide-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.word-slot {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  position: relative;
+}
+
+.word-slot-inner {
+  display: inline-block;
+}
+
+.word-slot-inner.slide-in {
+  animation: word-slide-in 0.4s cubic-bezier(0.25, 0, 0, 1) forwards;
+}
+
+.word-slot-inner.slide-out {
+  animation: word-slide-out 0.4s cubic-bezier(0.25, 0, 0, 1) forwards;
+}
+
+/* Mobile Cursor */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+  .cursor {
+    display: none;
+  }
+
+  /* About section — shrink circle on mobile */
+  .about-circle {
+    width: 200px !important;
+    height: 200px !important;
+  }
+}
