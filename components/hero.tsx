@@ -20,6 +20,7 @@ function AnimatedName() {
   const [letters, setLetters] = useState<string[]>([...ORIGINAL])
   const [loaded, setLoaded] = useState(ORIGINAL.map(() => false))
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const lastTrigger = useRef(0)
 
   useEffect(() => {
     const timers = ORIGINAL.map((_, i) =>
@@ -41,6 +42,10 @@ function AnimatedName() {
   }, [])
 
   const handleMouseEnter = () => {
+    const now = Date.now()
+    if (now - lastTrigger.current < 1000) return
+    lastTrigger.current = now
+
     if (intervalRef.current) {
       clearInterval(intervalRef.current)
     }

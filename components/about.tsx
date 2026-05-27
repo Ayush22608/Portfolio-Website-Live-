@@ -1,12 +1,6 @@
 'use client'
 
-import dynamic from 'next/dynamic'
-import { useEffect, useRef } from 'react'
-
-const SplineScene = dynamic(
-  () => import('@/components/ui/spline-scene').then((m) => m.SplineScene),
-  { ssr: false }
-)
+import { useEffect, useRef, useState } from 'react'
 
 const PHOTO_URL =
   'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Gemini_Generated_Image_2g4scw2g4scw2g4s.png-umyQPk8Ot9kFft9UhutqpytbZmpxc0.jpeg'
@@ -17,6 +11,64 @@ const stats = [
   { value: '35+', label: 'production services' },
   { value: 'IIIT', label: 'Delhi · CSE · 2026' },
 ]
+
+function LazySpline({ scene }: { scene: string }) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
+  const [SplineComponent, setSplineComponent] = useState<any>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (isVisible) {
+      import('@splinetool/react-spline').then((mod) => {
+        setSplineComponent(() => mod.default)
+      })
+    }
+  }, [isVisible])
+
+  const handleLoad = (_splineApp: any) => {
+    const canvas = document.querySelector('canvas[data-engine]')
+    if (canvas) {
+      ;(canvas as HTMLElement).style.pointerEvents = 'none'
+    }
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      style={{
+        width: '100%',
+        height: '100%',
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        pointerEvents: 'none',
+        willChange: 'transform',
+        transform: 'translateZ(0)',
+        isolation: 'isolate',
+      }}
+    >
+      {isVisible && SplineComponent && <SplineComponent scene={scene} onLoad={handleLoad} />}
+    </div>
+  )
+}
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -121,10 +173,7 @@ export function About() {
                 pointerEvents: 'none',
               }}
             >
-              <SplineScene
-                scene="https://prod.spline.design/Rr1a5ObuPFXqiIqr/scene.splinecode"
-                className="h-full w-full"
-              />
+              <LazySpline scene="https://prod.spline.design/Rr1a5ObuPFXqiIqr/scene.splinecode" />
             </div>
             <div
               aria-hidden="true"
